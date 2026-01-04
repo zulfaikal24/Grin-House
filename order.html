@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GRIN HOUSE – Skate Shop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --dark: #111;
+        --green: #1db954;
+        --yellow: #f5c400;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--dark);
+        color: #eee;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: #000;
+        border-bottom: 1px solid #222;
+      }
+
+      .navbar-brand {
+        letter-spacing: 2px;
+      }
+
+      .nav-link {
+        color: #aaa !important;
+        font-weight: 600;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--green) !important;
+      }
+
+      /* FORM */
+      .order-box {
+        max-width: 700px;
+        margin: 50px auto;
+        background: #1a1a1a;
+        padding: 30px;
+        border-radius: 14px;
+        border: 1px solid #222;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #000;
+        color: #666;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">GRIN HOUSE</a>
+
+        <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">PRODUCT</a></li>
+          <li class="nav-item"><a class="nav-link active" href="order.html">ORDER</a></li>
+          <li class="nav-item"><a class="nav-link" href="about01.html">ABOUT</a></li>
+        </ul>
+
+        <!-- JAM -->
+        <span id="clock" class="ms-3 text-secondary small"></span>
+      </div>
+    </nav>
+
+    <!-- ORDER FORM -->
+    <div class="order-box">
+      <h5 class="text-center mb-4">FORM ORDERING</h5>
+
+      <form>
+        <!-- NAMA -->
+        <div class="mb-3">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-control" placeholder="Masukkan nama Anda" required />
+        </div>
+
+        <!-- EMAIL -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="text" class="form-control" placeholder="yourname@gmail.com" required />
+        </div>
+
+        <!-- NO HP -->
+        <div class="mb-3">
+          <label class="form-label">no hp</label>
+          <input type="number" class="form-control" placeholder="Masukan No HP Anda" required />
+        </div>
+
+        <!-- JENIS KELAMIN -->
+        <div class="mb-3">
+          <label class="form-label">Jenis Kelamin</label><br />
+          <input type="radio" name="jk" value="Laki-Laki" /> Laki-Laki <input type="radio" name="jk" value="Perempuan" class="ms-3" /> Perempuan
+        </div>
+
+        <!-- ALAMAT -->
+        <div class="mb-3">
+          <label class="form-label">Alamat</label>
+          <input type="text" class="form-control" placeholder="Masukan Alamat Anda" style="height: 100px" required />
+        </div>
+
+        <!-- PRODUK -->
+        <div class="mb-4">
+          <label class="form-label">Pilih Produk</label>
+          <select class="form-select">
+            <option selected>Pilih Produk</option>
+            <option>Skateboard Fullset</option>
+            <option>Deck Skateboard</option>
+            <option>Trucks Set</option>
+            <option>Jorts Pants</option>
+            <option>T-Shirt Oversize</option>
+            <option>Hoodie</option>
+          </select>
+        </div>
+
+        <!-- BUTTON -->
+        <div class="text-center">
+          <button type="submit" class="btn btn-success px-4">Kirim</button>
+          <button type="reset" class="btn btn-outline-secondary px-4 ms-2">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center p-3">© Zulfa Dzalikal Achlaq | 251011700124 | 01SIFP002</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+
+        const optionsDate = {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        };
+
+        const date = now.toLocaleDateString("id-ID", optionsDate);
+        const time = now.toLocaleTimeString("id-ID");
+
+        document.getElementById("clock").innerHTML = date + " | " + time;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>
